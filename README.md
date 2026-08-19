@@ -35,7 +35,7 @@ Website đặt phòng khách sạn cho phép khách hàng tìm phòng trống, �
 * **Cơ sở dữ liệu:** Microsoft SQL Server
 * **Truy xuất dữ liệu:** Entity Framework Core (`Microsoft.EntityFrameworkCore.SqlServer`)
 * **Giao diện:** HTML5, CSS3, JavaScript + Bootstrap + jQuery
-* **Xác thực:** Session cookie + mật khẩu plaintext
+* **Xác thực:** Session cookie
 * **Phân quyền:** 3 vai trò nhân viên (Admin / Lễ tân / Tạp vụ) + cổng khách hàng riêng
 * **Quy trình phát triển:** Waterfall
 * **Công cụ phát triển:** Visual Studio, SQL Server Management Studio (SSMS), Git
@@ -71,11 +71,7 @@ Website đặt phòng khách sạn cho phép khách hàng tìm phòng trống, �
 
 # 3. Kiến trúc
 
-```
-Controller (routing/HTTP) → Service (business logic) → Entity Framework Core → SQL Server
-```
-
-Mỗi service là một lớp injected qua DI. Connection string duy nhất đọc từ `appsettings.json`. Mật khẩu nhân viên/khách hàng lưu plaintext.
+Connection string duy nhất đọc từ `appsettings.json`.
 
 ### Stack
 
@@ -85,7 +81,6 @@ Mỗi service là một lớp injected qua DI. Connection string duy nhất đ�
 | Data access       | Entity Framework Core                      |
 | DB                | SQL Server                                 |
 | Auth              | Session cookie                             |
-| Hash mật khẩu     | Plaintext                                 |
 | Views             | Razor + Tag Helpers                        |
 | Phân quyền        | 3 vai trò nhân viên + cổng khách hàng riêng |
 
